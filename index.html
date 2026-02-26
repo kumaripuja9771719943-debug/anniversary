@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff4e8a,#8e2de2);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.container{
+    padding:40px 20px;
+}
+
+h1{
+    font-size:2.5rem;
+}
+
+.date{
+    font-size:1.3rem;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.message{
+    font-size:1.2rem;
+    max-width:600px;
+    margin:auto;
+    line-height:1.6;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:20px;
+    font-weight:bold;
+    background:white;
+    color:#ff4e8a;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.gallery{
+    margin-top:40px;
+}
+
+.gallery img{
+    width:200px;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:10px;
+    box-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Anniversary 💖</h1>
+
+    <!-- GIRL NAME -->
+    <h2>My Love Aradhya baby... ❤️</h2>
+
+    
+
+    <div class="message">
+        From the day you came into my life,
+        everything became more beautiful. 🌸<br><br>
+        You are my happiness, my peace,
+        and my forever. I love you endlessly ❤️
+    </div>
+
+    <button onclick="showMessage()">Click For Surprise 💌</button>
+
+    <p id="hiddenMsg" style="display:none; font-size:1.3rem; margin-top:20px;">
+        I Promise To Love You Forever 💍❤️
+    </p>
+
+    <!-- PHOTO GALLERY -->
+    <div class="gallery">
+        <h2>Our Beautiful Memories 📸</h2>
+
+        <!-- CHANGE IMAGE NAMES -->
+        <img src="my love.jpeg">
+        
+
+    </div>
+
+    <br><br>
+    <button onclick="playMusic()">Play Our Song 🎵</button>
+
+</div>
+
+<!-- ADD YOUR SONG LINK BELOW -->
+<audio id="bgMusic" autoplay loop>
+    <source src="MUSIC ADD.mpeg" type="audio/mp3">
+</audio>
+
+<script>
+function showMessage(){
+    document.getElementById("hiddenMsg").style.display="block";
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },6000);
+}
+setInterval(createHeart,400);
+
+// 🔥 Auto Play Trick
+window.addEventListener("load", function() {
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+});
+</script>
+</body>
+</html>
